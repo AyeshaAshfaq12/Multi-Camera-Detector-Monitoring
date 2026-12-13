@@ -1,0 +1,8 @@
+{
+  "roundtrip_max_cm": 1.163551321792197e-10,
+  "foot_error_median_cm": 8.971306012708382,
+  "foot_error_p90_cm": 20.24839511966154,
+  "position_inside_box_rate": 1.0,
+  "n_boxes": 41499,
+  "passed": true
+}

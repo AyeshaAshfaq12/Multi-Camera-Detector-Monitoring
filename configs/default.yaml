@@ -1,0 +1,51 @@
+# Pre-registered parameters (see the README's Pre-registration section). Do not tune after seeing results.
+seed: 0
+
+paths:
+  data: data
+  models: models
+  cache: cache
+  results: results
+
+dataset:
+  url: https://documents.epfl.ch/groups/c/cv/cvlab-unit/www/data/Wildtrack/Wildtrack_dataset_full.zip
+  size_bytes: 6807496358
+
+detectors:
+  primary: yolo26s
+  all: [yolo26s]      # optional extras: rtdetr-l, frcnn-r50v2 (CPU-slow)
+  imgsz: 1280
+  cache_conf: 0.05
+
+tau: 0.5            # operating confidence threshold
+truth_iou: 0.3              # amended from 0.5 before results: WILDTRACK boxes are narrower than detector boxes (README: Amendments before results)
+truth_iou_sensitivity: [0.5]
+radius_cm: 50
+k: 2
+radius_sweep_cm: [25, 50, 75, 100, 150]
+k_sweep: [1, 2, 3]
+
+tta:
+  scale: 0.8
+  brightness: 0.8
+  contrast: 1.2
+
+bootstrap:
+  n: 1000
+  ci: 0.95
+
+faults:
+  reference_frames: [0, 200]     # frame index range [start, end) in the 400-frame list
+  test_frames: [200, 400]
+  test_step: 4                   # every 4th frame: 50 test frames (amended from 2, README: Amendments before results)
+  flag_auroc: 0.9
+  severities:
+    blur: [2, 4, 8]              # gaussian sigma (px)
+    lowlight: [0.4, 0.2, 0.1]    # intensity scale, then gamma 1.5 and shot noise
+    jpeg: [20, 10, 5]            # quality
+    noise: [15, 30, 60]          # gaussian sigma on 0-255
+
+geometry_gate:
+  roundtrip_cm: 0.1
+  median_cm: 30
+  inside_box_rate: 0.95

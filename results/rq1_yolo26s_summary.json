@@ -1,0 +1,8 @@
+{
+  "detector": "yolo26s",
+  "true_precision_mean": 0.7806041132570818,
+  "true_recall_mean": 0.673625159549967,
+  "undefined_rec_hat": 1,
+  "undefined_prec_hat": 0,
+  "camera_frames": 2800
+}

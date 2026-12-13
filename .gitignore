@@ -1,0 +1,32 @@
+# Claude Code: project-local third-party skills (reinstall per CLAUDE.md)
+.claude/skills/
+# Claude Code: personal settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# gstack local state
+.gstack/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Project: downloaded data, weights, detection cache (results/ is committed)
+data/
+models/
+cache/
+*.pt
+*.egg-info/
+.pytest_cache/
+
+# Local planning notes
+Plan.md
